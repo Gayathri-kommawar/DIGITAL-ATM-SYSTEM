@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <div class="row">
+
+        <!-- SIDEBAR -->
+
+        <div class="col-lg-3 mb-4">
+
+            <div class="glass-card sidebar">
+
+                <h3 class="mb-4">ATM MENU</h3>
+
+                <a href="/dashboard" class="sidebar-link">
+                    Dashboard
+                </a>
+
+                <a href="/balance" class="sidebar-link">
+                    Check Balance
+                </a>
+
+                <a href="/deposit" class="sidebar-link">
+                    Deposit
+                </a>
+
+                <a href="/withdraw" class="sidebar-link">
+                    Withdraw
+                </a>
+
+                <a href="/transfer" class="sidebar-link">
+                    Transfer
+                </a>
+
+                <a href="/statement" class="sidebar-link">
+                    Statement
+                </a>
+
+                <a href="/change_pin" class="sidebar-link">
+                    Change PIN
+                </a>
+
+                <a href="/profile" class="sidebar-link">
+                    Profile
+                </a>
+
+                <a href="/logout" class="sidebar-link">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- MAIN CONTENT -->
+
+        <div class="col-lg-9">
+
+            <!-- WELCOME -->
+
+            <div class="glass-card mb-4">
+
+                <h2>
+                    Welcome,
+                    {{ user.username }}
+                </h2>
+
+                <p>
+                    Account Number:
+                    {{ user.account_number }}
+                </p>
+
+            </div>
+
+            <!-- BALANCE CARD -->
+
+            <div class="atm-card mb-4">
+
+                <h5>Current Balance</h5>
+
+                <h1>
+                    ₹ {{ user.balance }}
+                </h1>
+
+            </div>
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="row mb-4">
+
+                <div class="col-md-3 mb-3">
+
+                    <a href="/deposit" class="quick-btn">
+                        Deposit
+                    </a>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <a href="/withdraw" class="quick-btn">
+                        Withdraw
+                    </a>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <a href="/transfer" class="quick-btn">
+                        Transfer
+                    </a>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <a href="/statement" class="quick-btn">
+                        Statement
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- TRANSACTIONS -->
+
+            <div class="glass-card">
+
+                <h3 class="mb-4">
+                    Recent Transactions
+                </h3>
+
+                <div class="table-responsive">
+
+                    <table class="table table-dark table-hover">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Balance</th>
+                                <th>Date</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for transaction in transactions %}
+
+                            <tr>
+
+                                <td>
+                                    {{ transaction.transaction_type }}
+                                </td>
+
+                                <td>
+                                    ₹ {{ transaction.amount }}
+                                </td>
+
+                                <td>
+                                    ₹ {{ transaction.balance_after }}
+                                </td>
+
+                                <td>
+                                    {{ transaction.transaction_date }}
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

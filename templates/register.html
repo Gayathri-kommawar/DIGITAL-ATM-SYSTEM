@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container glass-card">
+    <h2 class="text-center mb-4">Create Account</h2>
+
+    <form method="POST">
+        <input type="text" name="username" class="form-control mb-3" placeholder="Username" required>
+
+        <input type="password" name="pin" class="form-control mb-3" placeholder="4 Digit PIN" required>
+
+        <button class="btn neon-btn w-100">Register</button>
+    </form>
+</div>
+{% endblock %}

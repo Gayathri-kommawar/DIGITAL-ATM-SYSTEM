@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container glass-card">
+    <h2 class="mb-4">Change PIN</h2>
+
+    <form method="POST">
+        <input type="password" name="old_pin" class="form-control mb-3" placeholder="Old PIN" required>
+
+        <input type="password" name="new_pin" class="form-control mb-3" placeholder="New PIN" required>
+
+        <button class="btn neon-btn w-100">Change PIN</button>
+    </form>
+</div>
+{% endblock %}

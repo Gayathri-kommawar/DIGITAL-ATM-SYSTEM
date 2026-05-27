@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card p-5 text-center">
+    <h2>User Profile</h2>
+
+    <h4 class="mt-4">{{ user.username }}</h4>
+    <p>Account Number: {{ user.account_number }}</p>
+    <p>Balance: ₹ {{ user.balance }}</p>
+    <p>Created: {{ user.created_at }}</p>
+
+    <a href="/delete_account" class="btn btn-danger mt-3">Delete Account</a>
+</div>
+{% endblock %}
